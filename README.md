@@ -1,4 +1,4 @@
-# MikroTik Network Security, WireGuard VPN & Policy-Based Routing
+# MikroTik Network Security, DDoS Mitigation, WireGuard VPN & Policy-Based Routing
 
 ![Platform](https://img.shields.io/badge/Platform-MikroTik%20RouterOS-blue) ![Focus](https://img.shields.io/badge/Focus-Network%20Security-16794b) ![Status](https://img.shields.io/badge/Evidence-Configuration%20review-orange)
 
