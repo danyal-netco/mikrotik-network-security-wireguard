@@ -1,0 +1,19 @@
+digraph topology {
+ graph [rankdir=TB, bgcolor="#ffffff", pad="0.25", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", label="Logical topology | anonymized configuration", labelloc=t, fontsize=18, fontcolor="#172b42"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#7693af", fillcolor="#eff5fb", fontcolor="#172b42", margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#506780", fontcolor="#344b62", arrowsize=.75];
+ lan [label="LAN clients\n192.168.50.0/24"];
+ peer [label="Secondary WireGuard peer\nwg1 | 10.200.20.0/24", fillcolor="#e9f6f1", color="#4a9478"];
+ router [label="MikroTik RB941-2nD\nStateful firewall • NAT • Mangle\nDestination list: direct-ip", fillcolor="#e6edf9", color="#4b70a2", penwidth=1.6];
+ direct [label="Main routing table\nDirect / connected routes"];
+ selected [label="to_vps-tunnel\nDefault via wireguard-vps", fillcolor="#e9f6f1", color="#4a9478"];
+ isp [label="ISP underlay / PPPoE\nShared Internet transport", fillcolor="#f4f4f4",color="#8895a4"];
+ vps [label="Remote VPS peer\n203.0.113.10 (example)\nRemote forwarding not verified", fillcolor="#e9f6f1", color="#4a9478"];
+ internet [label="External destinations",fillcolor="#f4f4f4",color="#8895a4"];
+ {rank=same; lan; peer} {rank=same; direct; selected}
+ lan -> router; peer -> router [label="decrypted traffic"];
+ router -> direct [label="unmarked traffic"]; router -> selected [label="marked IPv4 traffic"];
+ direct -> isp [label="Internet-bound traffic"]; selected -> isp [label="encrypted UDP",color="#398469"];
+ isp -> vps [label="WireGuard transport",color="#398469"];
+ isp -> internet [label="direct egress"]; vps -> internet [label="intended egress", style=dashed,color="#398469"];
+}
